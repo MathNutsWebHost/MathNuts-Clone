@@ -139,58 +139,67 @@ export default function AssessmentPage() {
           className={`${oswald.className} font-bold leading-tight text-4xl md:text-[40px]`}
           style={{ color: BRAND_HEADING }}
         >
-          Assessment
+          Submit your child&apos;s readiness assessment
         </h1>
 
+        <p className="mt-4 text-slate-700">This form is for parents and guardians.</p>
+
         <ul className="mt-6 list-disc pl-5 space-y-2 text-slate-700 max-w-4xl">
-          <li>The assessment file sent to you includes detailed instructions on how to complete and submit work.</li>
           <li>
-            It is best to take a few days to a week to complete the Readiness Assessment. Take time to think hard and
-            show steps on how you arrived at the solution.
+            The assessment file sent to you includes detailed instructions on how your child should complete and submit
+            their work.
           </li>
           <li>
-            Scan completed pages into a single PDF file. Ensure that the scan is clear and legible. Name the file as
-            assessment_firstname_lastname.pdf. Then upload it below along with the short form including your name and
+            It is best to give your child a few days to a week to complete the Readiness Assessment. Encourage them to
+            take their time, think hard, and show the steps on how they arrived at each solution.
+          </li>
+          <li>
+            Scan your child&apos;s completed pages into a single, clear, and legible PDF file. Name the file using your
+            child&apos;s name (assessment_firstname_lastname.pdf), then upload it below along with your own name and
             email address.
           </li>
         </ul>
 
         <form ref={formRef} className="mt-12" onSubmit={onSubmit}>
+          <h2 className={`${oswald.className} mb-6 text-2xl font-bold`} style={{ color: BRAND_HEADING }}>
+            Submission form
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
-              <label className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
-                First Name
+              <label htmlFor="parent-first-name" className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
+                Parent or guardian&apos;s first name
               </label>
-              <InputUnderline name="firstName" autoComplete="given-name" required />
+              <InputUnderline id="parent-first-name" name="firstName" autoComplete="given-name" required />
             </div>
 
             <div className="md:row-span-2">
-              <label className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
-                Message
+              <label htmlFor="parent-message" className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
+                Message from parent or guardian (optional)
               </label>
-              <TextareaUnderline name="message" placeholder="Type a short message (optional)" />
+              <TextareaUnderline id="parent-message" name="message" placeholder="Type a short message (optional)" />
             </div>
 
             <div>
-              <label className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
-                Last Name
+              <label htmlFor="parent-last-name" className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
+                Parent or guardian&apos;s last name
               </label>
-              <InputUnderline name="lastName" autoComplete="family-name" required />
+              <InputUnderline id="parent-last-name" name="lastName" autoComplete="family-name" required />
             </div>
 
             <div>
-              <label className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
-                Email <span aria-hidden="true">*</span>
+              <label htmlFor="parent-email" className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
+                Parent or guardian&apos;s email address <span aria-hidden="true">*</span>
               </label>
-              <InputUnderline name="email" type="email" autoComplete="email" required />
+              <InputUnderline id="parent-email" name="email" type="email" autoComplete="email" required />
             </div>
 
             <div className="md:col-span-1">
-              <label className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
-                Upload File
+              <label htmlFor="assessment-file" className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
+                Child&apos;s completed assessment (PDF)
               </label>
               <div className="flex items-center gap-4">
                 <input
+                  id="assessment-file"
                   ref={fileInputRef}
                   type="file"
                   name="attachment"
@@ -207,13 +216,17 @@ export default function AssessmentPage() {
                     borderColor: BRAND_BTN,
                   }}
                 >
-                  <span>Upload File</span>
+                  <span>Choose PDF</span>
                   <Plus className="h-4 w-4" />
                 </button>
               </div>
               <p className="mt-3 text-[13px] text-slate-500">{fileName}</p>
             </div>
           </div>
+
+          <p className="mt-6 max-w-4xl text-sm leading-relaxed text-slate-600">
+            Please include only the assessment pages in the PDF. Our <a href="/privacy" className="text-[#162b6f] underline underline-offset-2">Privacy Policy</a> explains how MathNuts stores submissions and how you can request deletion.
+          </p>
 
           <div className="mt-6 min-h-[24px]" aria-live="polite">
             {success && <p className="text-green-600 font-medium">{success}</p>}
@@ -229,7 +242,7 @@ export default function AssessmentPage() {
               onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = BRAND_BTN_HOVER)}
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = BRAND_BTN)}
             >
-              {isSubmitting ? "Submitting..." : "Submit"}
+              {isSubmitting ? "Submitting..." : "Submit assessment"}
             </Button>
           </FormActions>
         </form>
