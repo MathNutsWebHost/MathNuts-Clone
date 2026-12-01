@@ -9,6 +9,7 @@ import { inter, oswald } from "@/lib/fonts"
 import { Lead, SectionTitle } from "@/components/section"
 import { Button } from "@/components/ui/button"
 import { SiteHeader } from "@/components/site-header"
+import { FormActions } from "@/components/form-actions"
 import { SiteFooter } from "@/components/site-footer"
 
 export default function Page() {
@@ -368,13 +369,15 @@ export default function Page() {
                   {error && <p className="text-red-600 text-sm">{error}</p>}
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-4 bg-[#6b7bc4] hover:bg-[#5a6bb3] disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium transition-colors text-base"
-                >
-                  {isSubmitting ? "Sending..." : "Submit"}
-                </button>
+                <FormActions>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-4 bg-[#6b7bc4] hover:bg-[#5a6bb3] disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium transition-colors text-base"
+                  >
+                    {isSubmitting ? "Sending..." : "Submit"}
+                  </button>
+                </FormActions>
               </form>
             </div>
           </div>

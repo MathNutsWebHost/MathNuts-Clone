@@ -4,6 +4,7 @@ import type React from "react"
 import { useRef, useState } from "react"
 import { oswald, inter } from "@/lib/fonts"
 import { SiteHeader } from "@/components/site-header"
+import { FormActions } from "@/components/form-actions"
 import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
 import { Plus } from "lucide-react"
@@ -72,20 +73,20 @@ export default function AssessmentPage() {
   const [success, setSuccess] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  const onChooseFile = () => fileInputRef.current?.click()
-
   const onFileChanged = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0]
     if (!f) return
     if (!f.name.toLowerCase().endsWith(".pdf")) {
-      alert("Please upload a single PDF file.")
       e.target.value = ""
       setFileObj(null)
       setFileName("No file chosen")
+      setError("Please choose a PDF file.")
+      fileInputRef.current?.focus()
       return
     }
     setFileObj(f)
     setFileName(f.name)
+    setError(null)
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -95,6 +96,7 @@ export default function AssessmentPage() {
 
     if (!fileObj) {
       setError("Please attach your assessment PDF.")
+      fileInputRef.current?.focus()
       return
     }
 
@@ -138,88 +140,108 @@ export default function AssessmentPage() {
           className={`${oswald.className} font-bold leading-tight text-4xl md:text-[40px]`}
           style={{ color: BRAND_HEADING }}
         >
-          Assessment
+          Submit your child&apos;s readiness assessment
         </h1>
 
+        <p className="mt-4 text-slate-700">This form is for parents and guardians.</p>
+
         <ul className="mt-6 list-disc pl-5 space-y-2 text-slate-700 max-w-4xl">
-          <li>The assessment file sent to you includes detailed instructions on how to complete and submit work.</li>
           <li>
-            It is best to take a few days to a week to complete the Readiness Assessment. Take time to think hard and
-            show steps on how you arrived at the solution.
+            The assessment file sent to you includes detailed instructions on how your child should complete and submit
+            their work.
           </li>
           <li>
-            Scan completed pages into a single PDF file. Ensure that the scan is clear and legible. Name the file as
-            assessment_firstname_lastname.pdf. Then upload it below along with the short form including your name and
+            It is best to give your child a few days to a week to complete the Readiness Assessment. Encourage them to
+            take their time, think hard, and show the steps on how they arrived at each solution.
+          </li>
+          <li>
+            Scan your child&apos;s completed pages into a single, clear, and legible PDF file. Name the file using your
+            child&apos;s name (assessment_firstname_lastname.pdf), then upload it below along with your own name and
             email address.
           </li>
         </ul>
 
         <form ref={formRef} className="mt-12" onSubmit={onSubmit}>
+          <h2 className={`${oswald.className} mb-2 text-2xl font-bold`} style={{ color: BRAND_HEADING }}>
+            Submission form
+          </h2>
+          <p id="assessment-required-note" className="mb-6 text-sm text-slate-600">
+            Asterisks indicate required fields.
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
-              <label className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
-                First Name
+              <label htmlFor="parent-first-name" className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
+                Parent or guardian&apos;s first name <span aria-hidden="true">*</span>
               </label>
-              <InputUnderline name="firstName" autoComplete="given-name" required />
+              <InputUnderline id="parent-first-name" name="firstName" autoComplete="given-name" required />
             </div>
 
             <div className="md:row-span-2">
-              <label className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
-                Message
+              <label htmlFor="parent-message" className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
+                Message from parent or guardian (optional)
               </label>
-              <TextareaUnderline name="message" placeholder="Type a short message (optional)" />
+              <TextareaUnderline id="parent-message" name="message" placeholder="Type a short message (optional)" />
             </div>
 
             <div>
-              <label className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
-                Last Name
+              <label htmlFor="parent-last-name" className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
+                Parent or guardian&apos;s last name <span aria-hidden="true">*</span>
               </label>
-              <InputUnderline name="lastName" autoComplete="family-name" required />
+              <InputUnderline id="parent-last-name" name="lastName" autoComplete="family-name" required />
             </div>
 
             <div>
-              <label className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
-                Email <span aria-hidden="true">*</span>
+              <label htmlFor="parent-email" className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
+                Parent or guardian&apos;s email address <span aria-hidden="true">*</span>
               </label>
-              <InputUnderline name="email" type="email" autoComplete="email" required />
+              <InputUnderline id="parent-email" name="email" type="email" autoComplete="email" required />
             </div>
 
             <div className="md:col-span-1">
-              <label className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
-                Upload File
+              <label htmlFor="assessment-file" className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
+                Child&apos;s completed assessment (PDF) <span aria-hidden="true">*</span>
               </label>
               <div className="flex items-center gap-4">
                 <input
+                  id="assessment-file"
                   ref={fileInputRef}
                   type="file"
                   name="attachment"
                   accept="application/pdf"
-                  className="sr-only"
+                  aria-required="true"
+                  aria-invalid={error === "Please attach your assessment PDF." || error === "Please choose a PDF file."}
+                  aria-describedby={`assessment-file-help assessment-file-name${error ? " assessment-form-error" : ""}`}
+                  className="peer sr-only"
                   onChange={onFileChanged}
                 />
-                <button
-                  type="button"
-                  onClick={onChooseFile}
-                  className="inline-flex items-center gap-2 rounded-md border px-4 py-2 transition"
+                <label
+                  htmlFor="assessment-file"
+                  aria-hidden="true"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md border px-4 py-2 transition peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#162b6f] peer-focus-visible:ring-offset-2"
                   style={{
                     color: BRAND_BTN,
                     borderColor: BRAND_BTN,
                   }}
                 >
-                  <span>Upload File</span>
-                  <Plus className="h-4 w-4" />
-                </button>
+                  <span>Choose PDF</span>
+                  <Plus aria-hidden="true" className="h-4 w-4" />
+                </label>
               </div>
-              <p className="mt-3 text-[13px] text-slate-500">{fileName}</p>
+              <p id="assessment-file-help" className="mt-2 text-[13px] text-slate-600">PDF only. Required.</p>
+              <p id="assessment-file-name" className="mt-1 text-[13px] text-slate-500" role="status" aria-live="polite" aria-atomic="true">{fileName}</p>
             </div>
           </div>
 
-          <div className="mt-6 min-h-[24px]" aria-live="polite">
-            {success && <p className="text-green-600 font-medium">{success}</p>}
-            {error && <p className="text-red-600">{error}</p>}
+          <p className="mt-6 max-w-4xl text-sm leading-relaxed text-slate-600">
+            Please include only the assessment pages in the PDF. Our <a href="/privacy" className="text-[#162b6f] underline underline-offset-2">Privacy Policy</a> explains how MathNuts stores submissions and how you can request deletion.
+          </p>
+
+          <div className="mt-6 min-h-[24px]">
+            {success && <p className="text-green-700 font-medium" role="status" aria-live="polite">{success}</p>}
+            {error && <p id="assessment-form-error" className="text-red-700" role="alert">{error}</p>}
           </div>
 
-          <div className="mt-8 flex justify-center">
+          <FormActions studentForm showPrivacy={false}>
             <Button
               type="submit"
               disabled={isSubmitting}
@@ -228,9 +250,9 @@ export default function AssessmentPage() {
               onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = BRAND_BTN_HOVER)}
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = BRAND_BTN)}
             >
-              {isSubmitting ? "Submitting..." : "Submit"}
+              {isSubmitting ? "Submitting..." : "Submit assessment"}
             </Button>
-          </div>
+          </FormActions>
         </form>
       </main>
       <SiteFooter />

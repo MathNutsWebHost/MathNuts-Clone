@@ -94,8 +94,8 @@ export async function POST(req: NextRequest) {
     const bodyLines = [
       "New Assessment Submission",
       "",
-      `Student: ${firstName} ${lastName}`.trim(),
-      `Email: ${email}`,
+      `Parent or guardian: ${firstName} ${lastName}`.trim(),
+      `Parent or guardian email: ${email}`,
       "",
       "Message:",
       message,
