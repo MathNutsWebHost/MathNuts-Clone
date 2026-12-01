@@ -220,7 +220,7 @@ export default function AssessmentPage() {
             {error && <p className="text-red-600">{error}</p>}
           </div>
 
-          <FormActions studentForm>
+          <FormActions studentForm showPrivacy={false}>
             <Button
               type="submit"
               disabled={isSubmitting}
