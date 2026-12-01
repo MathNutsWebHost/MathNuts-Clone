@@ -4,6 +4,7 @@ import type React from "react"
 import { useRef, useState } from "react"
 import { oswald, inter } from "@/lib/fonts"
 import { SiteHeader } from "@/components/site-header"
+import { FormActions } from "@/components/form-actions"
 import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
 import { Plus } from "lucide-react"
@@ -219,7 +220,7 @@ export default function AssessmentPage() {
             {error && <p className="text-red-600">{error}</p>}
           </div>
 
-          <div className="mt-8 flex justify-center">
+          <FormActions studentForm>
             <Button
               type="submit"
               disabled={isSubmitting}
@@ -230,7 +231,7 @@ export default function AssessmentPage() {
             >
               {isSubmitting ? "Submitting..." : "Submit"}
             </Button>
-          </div>
+          </FormActions>
         </form>
       </main>
       <SiteFooter />
