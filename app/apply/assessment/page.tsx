@@ -73,20 +73,20 @@ export default function AssessmentPage() {
   const [success, setSuccess] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  const onChooseFile = () => fileInputRef.current?.click()
-
   const onFileChanged = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0]
     if (!f) return
     if (!f.name.toLowerCase().endsWith(".pdf")) {
-      alert("Please upload a single PDF file.")
       e.target.value = ""
       setFileObj(null)
       setFileName("No file chosen")
+      setError("Please choose a PDF file.")
+      fileInputRef.current?.focus()
       return
     }
     setFileObj(f)
     setFileName(f.name)
+    setError(null)
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -96,6 +96,7 @@ export default function AssessmentPage() {
 
     if (!fileObj) {
       setError("Please attach your assessment PDF.")
+      fileInputRef.current?.focus()
       return
     }
 
@@ -161,13 +162,16 @@ export default function AssessmentPage() {
         </ul>
 
         <form ref={formRef} className="mt-12" onSubmit={onSubmit}>
-          <h2 className={`${oswald.className} mb-6 text-2xl font-bold`} style={{ color: BRAND_HEADING }}>
+          <h2 className={`${oswald.className} mb-2 text-2xl font-bold`} style={{ color: BRAND_HEADING }}>
             Submission form
           </h2>
+          <p id="assessment-required-note" className="mb-6 text-sm text-slate-600">
+            Asterisks indicate required fields.
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
               <label htmlFor="parent-first-name" className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
-                Parent or guardian&apos;s first name
+                Parent or guardian&apos;s first name <span aria-hidden="true">*</span>
               </label>
               <InputUnderline id="parent-first-name" name="firstName" autoComplete="given-name" required />
             </div>
@@ -181,7 +185,7 @@ export default function AssessmentPage() {
 
             <div>
               <label htmlFor="parent-last-name" className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
-                Parent or guardian&apos;s last name
+                Parent or guardian&apos;s last name <span aria-hidden="true">*</span>
               </label>
               <InputUnderline id="parent-last-name" name="lastName" autoComplete="family-name" required />
             </div>
@@ -195,7 +199,7 @@ export default function AssessmentPage() {
 
             <div className="md:col-span-1">
               <label htmlFor="assessment-file" className="block text-[13px] mb-2" style={{ color: BRAND_LABEL }}>
-                Child&apos;s completed assessment (PDF)
+                Child&apos;s completed assessment (PDF) <span aria-hidden="true">*</span>
               </label>
               <div className="flex items-center gap-4">
                 <input
@@ -204,23 +208,27 @@ export default function AssessmentPage() {
                   type="file"
                   name="attachment"
                   accept="application/pdf"
-                  className="sr-only"
+                  aria-required="true"
+                  aria-invalid={error === "Please attach your assessment PDF." || error === "Please choose a PDF file."}
+                  aria-describedby={`assessment-file-help assessment-file-name${error ? " assessment-form-error" : ""}`}
+                  className="peer sr-only"
                   onChange={onFileChanged}
                 />
-                <button
-                  type="button"
-                  onClick={onChooseFile}
-                  className="inline-flex items-center gap-2 rounded-md border px-4 py-2 transition"
+                <label
+                  htmlFor="assessment-file"
+                  aria-hidden="true"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md border px-4 py-2 transition peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#162b6f] peer-focus-visible:ring-offset-2"
                   style={{
                     color: BRAND_BTN,
                     borderColor: BRAND_BTN,
                   }}
                 >
                   <span>Choose PDF</span>
-                  <Plus className="h-4 w-4" />
-                </button>
+                  <Plus aria-hidden="true" className="h-4 w-4" />
+                </label>
               </div>
-              <p className="mt-3 text-[13px] text-slate-500">{fileName}</p>
+              <p id="assessment-file-help" className="mt-2 text-[13px] text-slate-600">PDF only. Required.</p>
+              <p id="assessment-file-name" className="mt-1 text-[13px] text-slate-500" role="status" aria-live="polite" aria-atomic="true">{fileName}</p>
             </div>
           </div>
 
@@ -228,9 +236,9 @@ export default function AssessmentPage() {
             Please include only the assessment pages in the PDF. Our <a href="/privacy" className="text-[#162b6f] underline underline-offset-2">Privacy Policy</a> explains how MathNuts stores submissions and how you can request deletion.
           </p>
 
-          <div className="mt-6 min-h-[24px]" aria-live="polite">
-            {success && <p className="text-green-600 font-medium">{success}</p>}
-            {error && <p className="text-red-600">{error}</p>}
+          <div className="mt-6 min-h-[24px]">
+            {success && <p className="text-green-700 font-medium" role="status" aria-live="polite">{success}</p>}
+            {error && <p id="assessment-form-error" className="text-red-700" role="alert">{error}</p>}
           </div>
 
           <FormActions studentForm showPrivacy={false}>
