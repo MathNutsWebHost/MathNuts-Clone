@@ -5,7 +5,6 @@ export function SiteFooter() {
         <div className="pt-2 pb-3 text-center text-[15px] leading-[1.88] text-[#162B6F]">
           <p className="sr-only">Contact</p>
           <p className="invisible">​</p>
-          <p>{"‪(650) 492-8041‬"}</p>
           <p>
             <a href="mailto:mathnuts@googlegroups.com" className="underline hover:no-underline">
               mathnuts@googlegroups.com
