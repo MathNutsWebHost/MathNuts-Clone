@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
 
     if (!tokenRes.ok) {
       return NextResponse.json(
-        { error: "Your message could not be sent because our email service is temporarily unavailable. Please email mathnuts@googlegroups.com or call (650) 492-8041." },
+        { error: "Your message could not be sent because our email service is temporarily unavailable. Please email mathnuts@googlegroups.com." },
         { status: 503 },
       )
     }

@@ -317,7 +317,6 @@ export default function Page() {
                 Touch form. We look forward to hearing from you!
               </p>
               <div className="space-y-3">
-                <p className="text-base">(650) 492-8041</p>
                 <p className="text-base">mathnuts@googlegroups.com</p>
               </div>
             </div>
